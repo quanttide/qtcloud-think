@@ -233,7 +233,7 @@ pub struct DataCoherence {
 
 ## 路线图
 
-详见 [ROADMAP.md](ROADMAP.md)
+详见 [路线图](../../docs/dev-guide/roadmap.md)
 
 - [ ] 实现 `storage.rs`，以 journal 结构（world → period → domain）为存储格式
 - [ ] 支持按 world、period、domain 查询
