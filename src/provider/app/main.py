@@ -15,6 +15,6 @@ def root():
     return {"message": "qtcloud-think provider API"}
 
 
-@app.get("/health")
+@app.get("/healthz")
 def health():
     return {"status": "ok"}

@@ -47,7 +47,7 @@ def provider_server():
     max_retries = 30
     for _ in range(max_retries):
         try:
-            resp = requests.get("http://127.0.0.1:8000/health", timeout=1)
+            resp = requests.get("http://127.0.0.1:8000/healthz", timeout=1)
             if resp.status_code == 200:
                 break
         except Exception:
@@ -71,7 +71,7 @@ class TestProvider:
 
     def test_health(self, provider_server):
         """健康检查"""
-        resp = requests.get("http://127.0.0.1:8000/health")
+        resp = requests.get("http://127.0.0.1:8000/healthz")
         assert resp.status_code == 200
         assert resp.json()["status"] == "ok"
 
