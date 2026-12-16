@@ -6,8 +6,8 @@ pub struct Config {
 
 impl Config {
     pub fn from_env() -> Self {
-        let journal_path = std::env::var("JOURNAL_PATH")
-            .unwrap_or_else(|_| "data/journal".to_string());
+        let journal_path =
+            std::env::var("JOURNAL_PATH").unwrap_or_else(|_| "data/journal".to_string());
         Self {
             journal_path: PathBuf::from(journal_path),
         }
@@ -16,6 +16,8 @@ impl Config {
     pub fn for_tests() -> Self {
         let path = std::env::var("JOURNAL_PATH")
             .unwrap_or_else(|_| "../../../../data/journal".to_string());
-        Self { journal_path: PathBuf::from(path) }
+        Self {
+            journal_path: PathBuf::from(path),
+        }
     }
 }
