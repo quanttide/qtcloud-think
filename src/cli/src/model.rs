@@ -230,7 +230,7 @@ fn find(path: Option<&Path>) -> Result<Option<PathBuf>, String> {
         }
     }
     if let Ok(home) = std::env::var("HOME") {
-        let user_level = Path::new(&home).join(format!(".config/qtfounder/think/{MODEL_FILE}"));
+        let user_level = Path::new(&home).join(format!(".config/qtcloud-think/think/{MODEL_FILE}"));
         if user_level.is_file() {
             return Ok(Some(user_level));
         }
